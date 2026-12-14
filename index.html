@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanilla — онлайн-меню</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #173a2d;
+            color: #f8f2e2;
+            font-family: 'Times New Roman', Times, Georgia, serif;
+            font-size: 16px;
+            line-height: 1.4;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        .menu {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        /* ---------- Шапка ---------- */
+        .hero {
+            text-align: center;
+            padding: 30px 20px 6px;
+        }
+        .logo {
+            height: 100px;
+            background: #f8f2e2;
+            padding: 10px 18px;
+            border-radius: 16px;
+            margin-bottom: 22px;
+        }
+        .hero h1 {
+            font-family: 'Times New Roman', Times, Georgia, serif;
+            font-size: 58px;
+            letter-spacing: 4px;
+            color: #f8f2e2;
+            font-weight: 700;
+        }
+        .tagline {
+            color: #dcc9a4;
+            font-size: 18px;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            margin-top: 8px;
+        }
+
+        /* ---------- Режим работы ---------- */
+        .hours {
+            display: flex;
+            gap: 14px;
+            margin: 26px auto;
+            max-width: 560px;
+        }
+        .hour-card {
+            flex: 1;
+            background: #f8f2e2;
+            color: #173a2d;
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid #d9c8a9;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+        }
+        .hour-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8a7b63;
+        }
+        .hour-value {
+            font-family: 'Times New Roman', Times, Georgia, serif;
+            font-size: 34px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        /* ---------- Оглавление: Кухня / Бар ---------- */
+        .toc {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 24px auto;
+            max-width: 860px;
+        }
+        .toc-toggle {
+            width: 100%;
+            background: #f8f2e2;
+            color: #173a2d;
+            border: 1px solid #d9c8a9;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-family: 'Times New Roman', Times, Georgia, serif;
+            font-size: 19px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-align: left;
+            font-weight: 700;
+        }
+        .toc-toggle .chev {
+            float: right;
+            transition: transform 0.3s ease;
+        }
+        .toc-toggle.open .chev {
+            transform: rotate(180deg);
+        }
+        .toc-list {
+            display: none;
+            background: #f8f2e2;
+            border: 1px solid #d9c8a9;
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            padding: 6px 0;
+            overflow: hidden;
+        }
+        .toc-list.open {
+            display: block;
+        }
+        .toc-list a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #173a2d;
+            text-decoration: none;
+            padding: 11px 18px;
+            font-size: 15px;
+            border-bottom: 1px solid #efe2c4;
+            transition: background 0.2s ease;
+        }
+        .toc-list a:last-child {
+            border-bottom: none;
+        }
+        .toc-list a::after {
+            content: '\203A';
+            color: #cbb689;
+            font-size: 22px;
+            line-height: 1;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        .toc-list a:hover {
+            background: #f3e9d2;
+        }
+        .toc-list a:hover::after {
+            transform: translateX(4px);
+            color: #173a2d;
+        }
+
+        /* ---------- Две колонки ---------- */
+        .columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: start;
+            margin-top: 14px;
+        }
+        .column-head {
+            text-align: center;
+            margin: 0 0 20px;
+            padding: 14px 10px;
+            border-top: 1px solid rgba(248, 242, 226, 0.4);
+            border-bottom: 1px solid rgba(248, 242, 226, 0.4);
+        }
+        .col-title {
+            font-family: 'Times New Roman', Times, Georgia, serif;
+            font-size: 36px;
+            letter-spacing: 3px;
+            color: #f8f2e2;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .col-en {
+            display: block;
+            font-style: italic;
+            letter-spacing: 2px;
+            color: #dcc9a4;
+            font-size: 14px;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        /* ---------- Карточка раздела ---------- */
+        .category {
+            background: #f8f2e2;
+            color: #1f1c14;
+            border-radius: 16px;
+            padding: 18px 18px 12px;
+            margin: 0 0 20px;
+            border: 1px solid #e0d0ae;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.14);
+        }
+
+        /* ---------- Слайд-шоу ---------- */
+        .slideshow {
+            position: relative;
+            height: 170px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            background: #efe4c9;
+        }
+        .slideshow .slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        .slideshow .slide.active {
+            opacity: 1;
+        }
+        /* Бар: вертикальные (портретные) фото показываем целиком */
+        #bar .slideshow:not(.banner) {
+            height: 400px;
+            max-width: 300px;
+            margin: 0 auto 16px;
+            background: #efe4c9;
+        }
+        .slideshow .dots {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 2;
+        }
+        .slideshow .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.55);
+            margin: 0 4px;
+            transition: background 0.3s ease;
+        }
+        .slideshow .dot.active {
+            background: #ffffff;
+        }
+        .slideshow .ss-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.35);
+            color: #ffffff;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.75;
+            transition: opacity 0.15s ease, background 0.15s ease;
+        }
+        .slideshow .ss-arrow:hover {
+            opacity: 1;
+            background: rgba(0, 0, 0, 0.55);
+        }
+        .slideshow .ss-arrow.prev { left: 10px; }
+        .slideshow .ss-arrow.next { right: 10px; }
+        .slideshow.banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5ecd6, #e9dcc0);
+        }
+        .slideshow .banner-emoji {
+            font-size: 54px;
+            line-height: 1;
+        }
+
+        /* ---------- Заголовок раздела ---------- */
+        .cat-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+        .cat-head h2 {
+            font-family: 'Times New Roman', Times, Georgia, serif;
+            font-size: 21px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #173a2d;
+            text-align: center;
+            white-space: nowrap;
+            font-weight: 700;
+        }
+        .cat-head .line {
+            flex: 1;
+            height: 1px;
+            background: #cbb689;
+        }
+        .cat-en {
+            display: block;
+            text-align: center;
+            font-style: italic;
+            color: #a08b64;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-transform: lowercase;
+        }
+
+        /* ---------- Блюдо (текстовая строка) ---------- */
+        .dish {
+            padding: 11px 4px;
+            border-bottom: 1px dotted #d9c9a8;
+        }
+        .dish:last-child {
+            border-bottom: none;
+        }
+        .name-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .name {
+            font-family: 'Times New Roman', Times, Georgia, serif;
+            font-size: 17px;
+            color: #1f1c14;
+        }
+        .dots {
+            flex: 1;
+            border-bottom: 1px dotted #bfae8b;
+            transform: translateY(-4px);
+            min-width: 12px;
+        }
+        .price {
+            font-family: 'Times New Roman', Times, Georgia, serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #173a2d;
+            white-space: nowrap;
+        }
+        .en {
+            font-style: italic;
+            color: #a08b64;
+            font-size: 13px;
+            margin-top: 2px;
+            letter-spacing: 0.3px;
+        }
+        .desc {
+            color: #5c6b60;
+            font-size: 13px;
+            margin-top: 5px;
+            line-height: 1.45;
+            letter-spacing: 0.2px;
+        }
+
+        /* ---------- Контакты ---------- */
+        .contacts {
+            background: #f8f2e2;
+            color: #173a2d;
+            border-radius: 16px;
+            padding: 26px;
+            margin-top: 26px;
+            text-align: center;
+            border: 1px solid #e0d0ae;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.14);
+        }
+        .contacts h2 {
+            font-family: 'Times New Roman', Times, Georgia, serif;
+            font-size: 26px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .contacts p {
+            margin: 8px 0;
+            color: #2e2a1f;
+        }
+        .contacts .muted {
+            color: #8a7b63;
+        }
+        .contacts a.muted {
+            color: #8a7b63;
+            text-decoration: underline;
+        }
+
+        /* ---------- Адаптив ---------- */
+        @media (max-width: 920px) {
+            .columns {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .toc {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 44px;
+                letter-spacing: 3px;
+            }
+        }
+            .dish { position: relative; }
+        .dish.off { opacity: .5; }
+        .dish.has-photo { padding-right: 70px; min-height: 62px; }
+        .dish-photo { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; position: absolute; right: 2px; top: 9px; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+        .off-label { font-size: 11px; color: #a33; font-style: italic; margin-left: 6px; white-space: nowrap; }</style>
+        <style>
+            /* ---------- авторская подпись ---------- */
+            .credit {
+                margin-top: 28px;
+                padding: 24px 20px 30px;
+                text-align: center;
+            }
+            .credit .credit-name {
+                display: inline-block;
+                font-family: Georgia, 'Times New Roman', Times, serif;
+                font-size: 15px;
+                letter-spacing: 1.6px;
+                color: #f8f2e2;
+                text-decoration: none;
+                transition: color .25s ease, letter-spacing .25s ease;
+            }
+            .credit .credit-name:hover {
+                color: #cbb689;
+                letter-spacing: 2.2px;
+            }
+            .credit .credit-line {
+                margin-top: 8px;
+                font-size: 12px;
+                letter-spacing: .4px;
+                color: rgba(248, 242, 226, .62);
+            }
+            .credit .credit-tg {
+                display: inline-block;
+                margin-top: 7px;
+                font-size: 12px;
+                letter-spacing: .3px;
+                color: rgba(248, 242, 226, .62);
+                text-decoration: none;
+                border-bottom: 1px solid rgba(203, 182, 137, .55);
+                transition: color .25s ease, border-color .25s ease;
+            }
+            .credit .credit-tg:hover {
+                color: #cbb689;
+                border-color: #cbb689;
+            }
+            @media (max-width: 920px) {
+                .credit { padding: 20px 16px 26px; }
+                .credit .credit-name { font-size: 14px; letter-spacing: 1.2px; }
+            }
+        </style>
+</head>
+<body>
+    <div class="menu">
+
+        <header class="hero">
+            <img class="logo" src="logo.png" alt="Логотип Vanilla">
+            <h1>Vanilla</h1>
+            <p class="tagline">место, где вкус становится привычкой</p>
+        </header>
+
+        <section class="hours">
+            <div class="hour-card">
+                <div class="hour-label">Открытие</div>
+                <div class="hour-value">8:00</div>
+            </div>
+            <div class="hour-card">
+                <div class="hour-label">Закрытие</div>
+                <div class="hour-value">23:00</div>
+            </div>
+        </section>
+
+        <nav class="toc" id="toc"></nav>
+
+        <div class="columns" id="columns"></div>
+
+        <footer class="contacts">
+            <h2>Контакты</h2>
+            <p>📍 Адрес: <span class="muted">ул. Мира, ориентир «Худжанд Делюкс»</span></p>
+            <p>📞 Заказы: <span class="muted">+992 99 040 77 77</span></p>
+            <p>📷 Instagram: <a class="muted" href="https://www.instagram.com/vanilla_khujand" target="_blank">@vanilla_khujand</a></p>
+                    <p style="margin-top:12px;font-size:12px;"><a class="muted" href="admin.html" style="text-decoration:none;border-bottom:1px dotted #cbb689;">Вход для персонала</a></p>
+        </footer>
+
+        <footer class="credit">
+            <a class="credit-name" href="https://t.me/urnv10" target="_blank" rel="noopener">Created by Urunov</a>
+            <p class="credit-line">Разработка цифровых решений для бизнеса.</p>
+            <a class="credit-tg" href="https://t.me/urnv10" target="_blank" rel="noopener">Telegram: @urnv10</a>
+        </footer>
+
+    </div>
+
+        <script src="seed.js"></script>
+    <script src="data.js"></script>
+    <script>
+        VANILLA.render().then(function () {
+            document.querySelectorAll('.toc-toggle').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var list = btn.nextElementSibling;
+                    var isOpen = list.classList.toggle('open');
+                    btn.classList.toggle('open', isOpen);
+                    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+            });
+            document.querySelectorAll('.slideshow').forEach(function (ss) {
+                var slides = ss.querySelectorAll('.slide');
+                if (slides.length <= 1) return;
+                var dots = ss.querySelectorAll('.dot');
+                var prev = ss.querySelector('.ss-arrow.prev');
+                var next = ss.querySelector('.ss-arrow.next');
+                var i = 0;
+                function show(n) {
+                    n = (n + slides.length) % slides.length;
+                    slides[i].classList.remove('active');
+                    if (dots[i]) dots[i].classList.remove('active');
+                    i = n;
+                    slides[i].classList.add('active');
+                    if (dots[i]) dots[i].classList.add('active');
+                }
+                if (next) next.addEventListener('click', function (e) { e.stopPropagation(); show(i + 1); });
+                if (prev) prev.addEventListener('click', function (e) { e.stopPropagation(); show(i - 1); });
+                dots.forEach(function (d, idx) {
+                    d.addEventListener('click', function () { show(idx); });
+                });
+                var startX = null;
+                ss.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+                ss.addEventListener('touchend', function (e) {
+                    if (startX === null) return;
+                    var dx = e.changedTouches[0].clientX - startX;
+                    if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+                    startX = null;
+                }, { passive: true });
+            });
+        }).catch(function (err) { console.error(err); });
+    </script>
+</body>
+</html>
