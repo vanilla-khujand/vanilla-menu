@@ -1,0 +1,22 @@
+{
+  "photos": [
+    { "src": "Американо.png",          "target": "americano.jpg",          "dish": "kofe-4" },
+    { "src": "Капучино.png",           "target": "capuchino.jpg",          "dish": "kofe-5" },
+    { "src": "Латте.png",              "target": "latte.jpg",              "dish": "kofe-9" },
+    { "src": "Айс матча.png",          "target": "ays-matcha.jpg",         "dish": "nekofe-2" },
+    { "src": "Айс американо.png",      "target": "ays-americano.jpg",      "dish": "ayskofe-1" },
+    { "src": "Айс капучино.png",       "target": "ays-capuchino.jpg",      "dish": "ayskofe-2" },
+    { "src": "Фраппучино.png",         "target": "frappuccino.jpg",        "dish": "ayskofe-4" },
+    { "src": "Латте банан.png",        "target": "latte-banan.jpg",        "dish": "teplye-1" },
+    { "src": "Фруктовый чай.png",      "target": "fruktovy-chay.jpg",      "dish": "teplye-2" },
+    { "src": "Ягодный чай.png",        "target": "yagodny-chay.jpg",       "dish": "teplye-4" },
+    { "src": "Айс ти фруктовый.png",   "target": "ays-ti-fruktovy.jpg",    "dish": "aysti-1" },
+    { "src": "Киви яблоко.png",        "target": "kivi-yabloko.jpg",       "dish": "aysti-2" },
+    { "src": "Апельсиновый фреш.png",  "target": "apelsin-fresh.jpg",      "dish": "freshi-2" },
+    { "src": "Милкшейк.png",           "target": "milkshejk.jpg",          "dish": "milkshejki-1" },
+    { "src": "Шоколадный милкшейк.png","target": "shokoladny-milkshejk.jpg","dish": "milkshejki-2" },
+    { "src": "Щавель ананас.png",      "target": "shchavel-ananas.jpg",    "dish": "holodnye-4" },
+    { "src": "Каркаде брусника.png",   "target": "karkade-brusnika.jpg",   "dish": "holodnye-9" }
+  ],
+  "milkshejki_photos": ["photos/milkshejk.jpg", "photos/shokoladny-milkshejk.jpg"]
+}
