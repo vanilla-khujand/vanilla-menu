@@ -1,0 +1,33 @@
+# Vanilla QR Menu — git ignore
+
+# Node
+node_modules/
+
+# Backups and snapshots (with timestamps or generic)
+seed.backup.*.js
+*.backup.*
+index.backup.html
+_backup_*/
+
+# Build/deploy output folders (managed separately)
+/deploy/
+/deploy_lite/
+
+# Scrap/debug artifacts
+console.log*
+_*.ps1
+_*.bat
+_*.html
+_*.png
+_*.jpg
+_*.json
+_*.txt
+_*.mjs
+
+# Misc script helpers (not part of deployed site)
+collect-bar.ps1
+extract.ps1
+gen-seed.ps1
+restore-bar.ps1
+transform.ps1
+_*.ps1
