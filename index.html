@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vanilla — онлайн-меню</title>
+    <title>Vanilla вЂ” РѕРЅР»Р°Р№РЅ-РјРµРЅСЋ</title>
     <style>
         html {
             scroll-behavior: smooth;
@@ -14,7 +14,7 @@
             box-sizing: border-box;
         }
         body {
-            background-color: #173a2d;
+            background-color: #383916;
             color: #f8f2e2;
             font-family: 'Times New Roman', Times, Georgia, serif;
             font-size: 16px;
@@ -29,7 +29,7 @@
             margin: 0 auto;
         }
 
-        /* ---------- Шапка ---------- */
+        /* ---------- РЁР°РїРєР° ---------- */
         .hero {
             text-align: center;
             padding: 30px 20px 6px;
@@ -56,7 +56,7 @@
             margin-top: 8px;
         }
 
-        /* ---------- Режим работы ---------- */
+        /* ---------- Р РµР¶РёРј СЂР°Р±РѕС‚С‹ ---------- */
         .hours {
             display: flex;
             gap: 14px;
@@ -66,7 +66,7 @@
         .hour-card {
             flex: 1;
             background: #f8f2e2;
-            color: #173a2d;
+            color: #383916;
             border-radius: 14px;
             padding: 16px;
             text-align: center;
@@ -86,7 +86,7 @@
             margin-top: 4px;
         }
 
-        /* ---------- Оглавление: Кухня / Бар ---------- */
+        /* ---------- РћРіР»Р°РІР»РµРЅРёРµ: РљСѓС…РЅСЏ / Р‘Р°СЂ ---------- */
         .toc {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -97,7 +97,7 @@
         .toc-toggle {
             width: 100%;
             background: #f8f2e2;
-            color: #173a2d;
+            color: #383916;
             border: 1px solid #d9c8a9;
             border-radius: 12px;
             padding: 12px 16px;
@@ -132,7 +132,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            color: #173a2d;
+            color: #383916;
             text-decoration: none;
             padding: 11px 18px;
             font-size: 15px;
@@ -154,10 +154,10 @@
         }
         .toc-list a:hover::after {
             transform: translateX(4px);
-            color: #173a2d;
+            color: #383916;
         }
 
-        /* ---------- Две колонки ---------- */
+        /* ---------- Р”РІРµ РєРѕР»РѕРЅРєРё ---------- */
         .columns {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -190,7 +190,7 @@
             text-transform: uppercase;
         }
 
-        /* ---------- Карточка раздела ---------- */
+        /* ---------- РљР°СЂС‚РѕС‡РєР° СЂР°Р·РґРµР»Р° ---------- */
         .category {
             background: #f8f2e2;
             color: #1f1c14;
@@ -201,7 +201,7 @@
             box-shadow: 0 5px 16px rgba(0, 0, 0, 0.14);
         }
 
-        /* ---------- Слайд-шоу ---------- */
+        /* ---------- РЎР»Р°Р№Рґ-С€РѕСѓ ---------- */
         .slideshow {
             position: relative;
             height: 170px;
@@ -222,7 +222,7 @@
         .slideshow .slide.active {
             opacity: 1;
         }
-        /* Бар: вертикальные (портретные) фото показываем целиком */
+        /* Р‘Р°СЂ: РІРµСЂС‚РёРєР°Р»СЊРЅС‹Рµ (РїРѕСЂС‚СЂРµС‚РЅС‹Рµ) С„РѕС‚Рѕ РїРѕРєР°Р·С‹РІР°РµРј С†РµР»РёРєРѕРј */
         #bar .slideshow:not(.banner) {
             height: 400px;
             max-width: 300px;
@@ -286,7 +286,7 @@
             line-height: 1;
         }
 
-        /* ---------- Заголовок раздела ---------- */
+        /* ---------- Р—Р°РіРѕР»РѕРІРѕРє СЂР°Р·РґРµР»Р° ---------- */
         .cat-head {
             display: flex;
             align-items: center;
@@ -298,7 +298,7 @@
             font-size: 21px;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            color: #173a2d;
+            color: #383916;
             text-align: center;
             white-space: nowrap;
             font-weight: 700;
@@ -319,7 +319,7 @@
             text-transform: lowercase;
         }
 
-        /* ---------- Блюдо (текстовая строка) ---------- */
+        /* ---------- Р‘Р»СЋРґРѕ (С‚РµРєСЃС‚РѕРІР°СЏ СЃС‚СЂРѕРєР°) ---------- */
         .dish {
             padding: 11px 4px;
             border-bottom: 1px dotted #d9c9a8;
@@ -347,7 +347,7 @@
             font-family: 'Times New Roman', Times, Georgia, serif;
             font-size: 16px;
             font-weight: 700;
-            color: #173a2d;
+            color: #383916;
             white-space: nowrap;
         }
         .en {
@@ -365,10 +365,10 @@
             letter-spacing: 0.2px;
         }
 
-        /* ---------- Контакты ---------- */
+        /* ---------- РљРѕРЅС‚Р°РєС‚С‹ ---------- */
         .contacts {
             background: #f8f2e2;
-            color: #173a2d;
+            color: #383916;
             border-radius: 16px;
             padding: 26px;
             margin-top: 26px;
@@ -394,7 +394,7 @@
             text-decoration: underline;
         }
 
-        /* ---------- Адаптив ---------- */
+        /* ---------- РђРґР°РїС‚РёРІ ---------- */
         @media (max-width: 920px) {
             .columns {
                 grid-template-columns: 1fr;
@@ -414,7 +414,7 @@
         .dish-photo { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; position: absolute; right: 2px; top: 9px; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
         .off-label { font-size: 11px; color: #a33; font-style: italic; margin-left: 6px; white-space: nowrap; }</style>
         <style>
-            /* ---------- авторская подпись ---------- */
+            /* ---------- Р°РІС‚РѕСЂСЃРєР°СЏ РїРѕРґРїРёСЃСЊ ---------- */
             .credit {
                 margin-top: 28px;
                 padding: 24px 20px 30px;
@@ -463,18 +463,18 @@
     <div class="menu">
 
         <header class="hero">
-            <img class="logo" src="logo.png" alt="Логотип Vanilla">
+            <img class="logo" src="logo.png" alt="Р›РѕРіРѕС‚РёРї Vanilla">
             <h1>Vanilla</h1>
-            <p class="tagline">место, где вкус становится привычкой</p>
+            <p class="tagline">РјРµСЃС‚Рѕ, РіРґРµ РІРєСѓСЃ СЃС‚Р°РЅРѕРІРёС‚СЃСЏ РїСЂРёРІС‹С‡РєРѕР№</p>
         </header>
 
         <section class="hours">
             <div class="hour-card">
-                <div class="hour-label">Открытие</div>
+                <div class="hour-label">РћС‚РєСЂС‹С‚РёРµ</div>
                 <div class="hour-value">8:00</div>
             </div>
             <div class="hour-card">
-                <div class="hour-label">Закрытие</div>
+                <div class="hour-label">Р—Р°РєСЂС‹С‚РёРµ</div>
                 <div class="hour-value">23:00</div>
             </div>
         </section>
@@ -484,16 +484,16 @@
         <div class="columns" id="columns"></div>
 
         <footer class="contacts">
-            <h2>Контакты</h2>
-            <p>📍 Адрес: <span class="muted">ул. Мира, ориентир «Худжанд Делюкс»</span></p>
-            <p>📞 Заказы: <span class="muted">+992 99 040 77 77</span></p>
-            <p>📷 Instagram: <a class="muted" href="https://www.instagram.com/vanilla_khujand" target="_blank">@vanilla_khujand</a></p>
-                    <p style="margin-top:12px;font-size:12px;"><a class="muted" href="admin.html" style="text-decoration:none;border-bottom:1px dotted #cbb689;">Вход для персонала</a></p>
+            <h2>РљРѕРЅС‚Р°РєС‚С‹</h2>
+            <p>рџ“Ќ РђРґСЂРµСЃ: <span class="muted">СѓР». РњРёСЂР°, РѕСЂРёРµРЅС‚РёСЂ В«РҐСѓРґР¶Р°РЅРґ Р”РµР»СЋРєСЃВ»</span></p>
+            <p>рџ“ћ Р—Р°РєР°Р·С‹: <span class="muted">+992 99 040 77 77</span></p>
+            <p>рџ“· Instagram: <a class="muted" href="https://www.instagram.com/vanilla_khujand" target="_blank">@vanilla_khujand</a></p>
+                    <p style="margin-top:12px;font-size:12px;"><a class="muted" href="admin.html" style="text-decoration:none;border-bottom:1px dotted #cbb689;">Р’С…РѕРґ РґР»СЏ РїРµСЂСЃРѕРЅР°Р»Р°</a></p>
         </footer>
 
         <footer class="credit">
             <a class="credit-name" href="https://t.me/urnv10" target="_blank" rel="noopener">Created by Urunov</a>
-            <p class="credit-line">Разработка цифровых решений для бизнеса.</p>
+            <p class="credit-line">Р Р°Р·СЂР°Р±РѕС‚РєР° С†РёС„СЂРѕРІС‹С… СЂРµС€РµРЅРёР№ РґР»СЏ Р±РёР·РЅРµСЃР°.</p>
             <a class="credit-tg" href="https://t.me/urnv10" target="_blank" rel="noopener">Telegram: @urnv10</a>
         </footer>
 
